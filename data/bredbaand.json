@@ -1,6 +1,5 @@
 {
  "hentet": "2026-12-21",
- "_note": "Første udgave skrevet i hånden fra feedet 21. december 2026 uden sporingslinks. Erstattes af bredbaand.py, når ADTRACTION_CHANNEL_ID er sat.",
  "abonnementer": [
   {
    "id": "bb-566679",
@@ -22,8 +21,8 @@
     "Inkl. trådløs router"
    ],
    "kampagnetekst": "99 kr/md første 3 mdr",
-   "logo_url": null,
-   "link": "https://www.hiper.dk/bredbaand"
+   "logo_url": "https://adtraction.com/image.htm?imgId=1697235821",
+   "link": "https://go.adt242.com/t/t?a=1697235826&as=2102885611&t=2&tk=1&url=https://www.hiper.dk/bredbaand"
   },
   {
    "id": "bb-657087",
@@ -46,8 +45,8 @@
     "Tilvælg streamingtjenester"
    ],
    "kampagnetekst": "99 kr/md første 4 mdr",
-   "logo_url": null,
-   "link": "https://www.telmore.dk/internet-5g-affiliate"
+   "logo_url": "https://adtraction.com/image.htm?imgId=1721073353",
+   "link": "https://on.telmore.dk/t/t?a=1721073357&as=2102885611&t=2&tk=1&url=https://www.telmore.dk/internet-5g-affiliate?utm_source=Adtraction&utm_medium=affiliate"
   },
   {
    "id": "bb-1239821",
@@ -67,11 +66,12 @@
    "data": 500,
    "fordele": [
     "Online på 5 min",
-    "Inklusiv gratis lånerouter"
+    "Inklusiv gratis lånerouter",
+    "Nem installation uden kabler"
    ],
    "kampagnetekst": "99 kr/md første 3 mdr",
-   "logo_url": null,
-   "link": "https://www.callme.dk/abonnementer/bredbaand/"
+   "logo_url": "https://adtraction.com/image.htm?imgId=1694478776",
+   "link": "https://ion.callme.dk/t/t?a=1694478781&as=2102885611&t=2&tk=1&url=https://www.callme.dk/abonnementer/bredbaand/"
   },
   {
    "id": "bb-370680",
@@ -93,8 +93,8 @@
     "5G lånerouter"
    ],
    "kampagnetekst": "149 kr/md første 3 mdr",
-   "logo_url": null,
-   "link": "https://yousee.dk/shop/internet/5g-internet"
+   "logo_url": "https://adtraction.com/image.htm?imgId=1697234449",
+   "link": "https://at.yousee.dk/t/t?a=1697234454&as=2102885611&t=2&tk=1&url=https://yousee.dk/shop/internet/5g-internet"
   },
   {
    "id": "bb-12384324",
@@ -118,8 +118,8 @@
     "30 dages tilfredshedsgaranti"
    ],
    "kampagnetekst": "149 kr/md første 6 mdr",
-   "logo_url": null,
-   "link": "https://www.3.dk/internet/3internet/kampagne"
+   "logo_url": "https://adtraction.com/image.htm?imgId=1888318376",
+   "link": "https://pin.3.dk/t/t?a=1888318380&as=2102885611&t=2&tk=1&url=https://www.3.dk/internet/3internet/kampagne"
   },
   {
    "id": "bb-125052",
@@ -143,8 +143,8 @@
     "Inkl. gratis router"
    ],
    "kampagnetekst": "179 kr/md første 9 mdr",
-   "logo_url": null,
-   "link": "https://www.oister.dk/internet/5g/"
+   "logo_url": "https://adtraction.com/image.htm?imgId=1666103636",
+   "link": "https://go.adt284.net/t/t?a=1666103641&as=2102885611&t=2&tk=1&url=https://www.oister.dk/internet/5g/"
   },
   {
    "id": "bb-12546",
@@ -167,8 +167,8 @@
     "Inkl gratis lånerouter"
    ],
    "kampagnetekst": "179 kr/md første 6 mdr",
-   "logo_url": null,
-   "link": "https://eesy.dk/rabat/5g-internet"
+   "logo_url": "https://adtraction.com/image.htm?imgId=1700040942",
+   "link": "https://on.eesy.dk/t/t?a=1700040947&as=2102885611&t=2&tk=1&url=https://eesy.dk/rabat/5g-internet"
   },
   {
    "id": "bb-123982",
@@ -192,8 +192,8 @@
     "Nem installation uden kabler"
    ],
    "kampagnetekst": "189 kr/md første 6 mdr",
-   "logo_url": null,
-   "link": "https://www.callme.dk/abonnementer/bredbaand/"
+   "logo_url": "https://adtraction.com/image.htm?imgId=1694478776",
+   "link": "https://ion.callme.dk/t/t?a=1694478781&as=2102885611&t=2&tk=1&url=https://www.callme.dk/abonnementer/bredbaand/"
   },
   {
    "id": "bb-878086",
@@ -215,8 +215,8 @@
     "Inkl. router"
    ],
    "kampagnetekst": "Spar 100 kr/md i 6 mdr",
-   "logo_url": null,
-   "link": "https://shop.norlys.dk/internet/5g-internet/"
+   "logo_url": "https://adtraction.com/image.htm?imgId=1666136298",
+   "link": "https://to.norlys.dk/t/t?a=1666136303&as=2102885611&t=2&tk=1&url=https://shop.norlys.dk/internet/5g-internet/"
   },
   {
    "id": "bb-437571",
@@ -239,8 +239,8 @@
     "Fri data"
    ],
    "kampagnetekst": null,
-   "logo_url": null,
-   "link": "https://www.dukatale.dk/internetabonnementer"
+   "logo_url": "https://adtraction.com/image.htm?imgId=1666106716",
+   "link": "https://ion.dukatale.dk/t/t?a=1666106721&as=2102885611&t=2&tk=1&url=https://www.dukatale.dk/internetabonnementer"
   }
  ]
 }
