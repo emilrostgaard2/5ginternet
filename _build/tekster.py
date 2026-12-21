@@ -75,9 +75,8 @@ def forside(c):
     fri, gb, ukendt = _datatal(c)
     bf = c["BILLIGST_FRI"]
     n_s = len({a["udbyder"] for a in T})
-    ks = (f"Skriv din adresse, så viser jeg, hvor hurtigt mobilt bredbånd selskaberne har beregnet til netop dér. "
-          f"Under feltet står {len(T)} 5G-tilbud fra {n_s} udbydere sorteret efter prisen det første år. "
-          f"Billigst lige nu er {e(_nv(c, b))} {e(b['navn'])} med {kr(b['aar1'])} kr. for de første 12 måneder"
+    ks = (f"Skriv adressen, og se hvor hurtigt mobilt bredbånd er hos dig. "
+          f"Billigst af {len(T)} 5G-tilbud er {e(_nv(c, b))} {e(b['navn'])} med {kr(b['aar1'])} kr. det første år"
           + (f", og med fri data starter det ved {e(_nv(c, bf))} med {kr(bf['aar1'])} kr." if bf and bf is not b else "."))
     hero = c["adressetjek"]("Sammenlign 5G-internet på din adresse", ks)
     D = c["DAEKNING"]

@@ -4,7 +4,7 @@
 @font-face{font-family:"Inter Tight";src:url(/assets/fonts/inter-tight-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:"Inter Tight";src:url(/assets/fonts/inter-tight-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"Inter Tight";src:url(/assets/fonts/inter-tight-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
-:root{--blaek:#141b33;--tekst:#3f4a66;--graa:#5b6582;--graa2:#7c83a0;--linje:#e2e6f0;--kant:#d3d9ea;--flade:#eef1f7;
+:root{--blaek:#141b33;--tekst:#3f4a66;--graa:#5b6582;--graa2:#7c83a0;--linje:#e2e6f0;--kant:#d3d9ea;--flade:#fbfaf7;
   --groen:#4338ca;--groen-m:#3730a3;--groen-l:#e0e7ff;--bjaelke:#dde3f6;--cta:#e8572c;--cta-m:#cf4820}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -18,7 +18,7 @@ a{color:var(--groen)}a:hover{color:var(--blaek)}
 .serif,h1,h2{font-family:"Inter Tight",system-ui,sans-serif;font-weight:600;letter-spacing:-.03em}
 p,li{max-width:72ch}
 
-.top{position:sticky;top:0;z-index:20;background:rgba(238,241,247,.94);backdrop-filter:blur(8px);border-bottom:1px solid #dde2ef}
+.top{position:sticky;top:0;z-index:20;background:rgba(251,250,247,.94);backdrop-filter:blur(8px);border-bottom:1px solid #dde2ef}
 .top-in{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:68px}
 .mærke{display:flex;align-items:center;gap:9px;font-weight:700;font-size:20px;letter-spacing:-.02em;color:var(--blaek);text-decoration:none;margin:0}
 .mærke-t{white-space:nowrap}.mærke-t span{color:var(--groen)}.mærke-lys .mærke-t span{color:#a5b4fc}
@@ -505,3 +505,26 @@ body.har-sml .stik{display:none!important}
 .tilbud td[data-l="Oprettelse/router"] .r-u{max-width:150px;white-space:normal}
 .tilbud .r-kilde td{padding-left:58px}
 @media (max-width:980px){.tilbud tr[data-tilbud]{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}.r-navn-c{grid-column:1/3}.r-aar{grid-column:3/4}.tilbud .r-kilde td{padding-left:0}}
+
+/* Forside-hero, designforslag D: redaktionel, centreret */
+.hero.hero-d{display:block;padding:34px 0 10px;text-align:center}
+.hd-c{max-width:1000px;margin:0 auto}
+.hero-d .eyebrow{display:inline-flex;margin:0 auto 6px;background:#fff;border:1px solid var(--linje)}
+.hero-d h1{font-size:74px;line-height:.98;letter-spacing:-.05em;margin:16px auto 18px;max-width:980px}
+.hero-d .grad{background:linear-gradient(90deg,#4338ca,#7c3aed);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-d .kort-svar{max-width:720px;margin:0 auto 22px;text-align:center;background:none;border:0;padding:0;font-size:17px}
+.hero-d .adr-felt{max-width:640px;margin:0 auto;text-align:left}
+.hero-d .byline{margin:14px auto 0}
+.hd-strip{display:grid;grid-template-columns:repeat(4,1fr);max-width:900px;margin:26px auto 0;background:#fff;border:1px solid var(--linje);border-radius:20px;overflow:hidden}
+.hd-strip div{padding:14px 10px;border-left:1px solid var(--linje);font-size:13px;color:var(--graa)}.hd-strip div:first-child{border-left:0}
+.hd-strip b{display:block;font-size:26px;color:var(--blaek);letter-spacing:-.03em;font-weight:700}
+.hd-logoer{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:18px 32px;margin:24px auto 4px;opacity:.8}
+.hd-logoer a,.hd-logoer span{display:inline-flex}.hd-logoer a:hover{opacity:1}
+.hero-d .adr-resultat{max-width:760px;margin:24px auto 0;text-align:left}
+.hd-boelge{height:60px;background:radial-gradient(50% 100% at 50% 0,#e0e7ff 0%,rgba(224,231,255,0) 100%)}
+@media (max-width:760px){
+ .hero-d h1{font-size:40px;margin:12px auto 14px}
+ .hero-d .kort-svar{font-size:15.5px;text-align:left}
+ .hd-strip{grid-template-columns:repeat(2,1fr)}.hd-strip div:nth-child(3){border-left:0}.hd-strip div:nth-child(n+3){border-top:1px solid var(--linje)}
+ .hd-logoer{gap:14px 22px}
+}

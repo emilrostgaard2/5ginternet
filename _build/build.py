@@ -807,27 +807,31 @@ def tabel_adr(fid, tekst="Se mobilhastigheden på din adresse", knap="Tjek"):
 
 
 def adressetjek(h1, kort_svar_tekst):
+    """Forsidens hero (designforslag D): centreret overskrift, adressefelt, nøgletal og udbydernes logoer.
+    Resultatkortet står skjult under heroen, til en adresse er valgt."""
     eks = json.dumps(["Vestergade 12, 7100 Vejle", "Søndergade 5, 6200 Aabenraa"], ensure_ascii=False)
     api = "1" if SITE.get("tjekditnet_api") else "0"
     n_fri = sum(1 for a in TILBUD if a.get("data") == "fri")
-    n_sel = len({a["udbyder"] for a in TILBUD})
+    n_ub = sum(1 for a in TILBUD if not a.get("binding"))
+    lav = min((a.get("intro_pris") or a["pris"]) for a in TILBUD)
     uden = json.dumps([{"n": x["navn"], "u": x["url"]} for x in UDEN_PRIS], ensure_ascii=False)
-    return f"""<section class="adr hero" aria-label="Adressetjek" data-api="{api}" data-uden='{e(uden)}'>
- <div class="hero-v">
+    h1_html = e(h1).replace("5G-internet", '<span class="grad">5G-internet</span>', 1)
+    slugs = sorted({a["udbyder"] for a in TILBUD}, key=lambda u: min(x["aar1"] for x in TILBUD if x["udbyder"] == u))
+    lg = "".join((f'<a href="/{u}-5g-internet/" aria-label="{e(SELSKABER[u]["navn"])} 5G-internet">{logo(u, 20)}</a>' if SELSKABER[u].get("side")
+                  else f'<span aria-label="{e(SELSKABER[u]["navn"])}">{logo(u, 20)}</span>') for u in slugs if logo(u, 20))
+    return f"""<section class="adr hero hero-d" aria-label="Adressetjek" data-api="{api}" data-uden='{e(uden)}'>
+ <div class="hd-c">
   <p class="eyebrow">Priser tjekket {dato(I_DAG_ISO)}</p>
-  <h1 class="serif">{h1}</h1>
+  <h1 class="serif">{h1_html}</h1>
   {kort_svar(kort_svar_tekst)}
   {adr_felt("adr-felt", eks, "Tjek dækning")}
-  <ul class="tillid"><li>{len(TILBUD)} 5G-tilbud fra {n_sel} udbydere</li><li>Kilde og dato ved hver pris</li><li>Sorteret efter pris</li></ul>
   <!--byline-->
+  <div class="hd-strip"><div>Tilbud<b class="tal">{len(TILBUD)}</b></div><div>Fra pr. md.<b class="tal">{kr(lav)} kr.</b></div><div>Med fri data<b class="tal">{n_fri}</b></div><div>Uden binding<b class="tal">{n_ub}</b></div></div>
+  <div class="hd-logoer" aria-label="Udbydere i sammenligningen">{lg}</div>
  </div>
- <div class="hero-h adr-resultat" aria-live="polite">
-  <p class="svar-a">Før du skriver en adresse</p>
-  <p class="svar-t serif">Mobilt bredbånd på {str(SITE['bbk']['adresser_mio']).replace('.', ',')} mio. adresser</p>
-  <p class="svar-k">Hastigheden kommer fra {e(SITE['bbk']['kilde'])}. Den skelner ikke mellem 4G og 5G, så svaret hedder »mobilt bredbånd op til X Mbit/s«. Opslaget sker i din egen browser.</p>
-  <div class="kpi"><div>5G-tilbud<b>{len(TILBUD)}</b></div><div>Billigst første år<b>{kr(BILLIGST['aar1'])} kr.</b></div><div>Med fri data<b>{n_fri}</b></div></div>
- </div>
-</section>"""
+ <div class="hero-h adr-resultat" aria-live="polite" hidden></div>
+</section>
+<div class="hd-boelge" aria-hidden="true"></div>"""
 
 
 # ---------------------------------------------------------------- hjælpere til tal i tekst
