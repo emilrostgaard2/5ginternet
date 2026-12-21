@@ -181,7 +181,7 @@
    "logo_skala": 1.5,
    "hjemmeside": "https://www.dukatale.dk/",
    "provision": true,
-   "side": false,
+   "side": true,
    "fakta": {
     "router": null,
     "data": "Fri data",

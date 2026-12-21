@@ -117,17 +117,20 @@ TILBUD = indlaes_tilbud()
 
 
 def opdater_historik():
-    """Skriver dagens 5G-priser fra feedet ind i data/prishistorik.json (én måling pr. dag)."""
+    """Skriver dagens 5G-priser ind i data/prishistorik.json (én måling pr. dag).
+    Det er de priser, siden viser, altså feedet med rettelserne fra selskabernes egne sider.
+    Dagens måling overskrives ved hver bygning, så den sidste kørsel på dagen tæller."""
     sti = os.path.join(ROD, "data", "prishistorik.json")
     try:
         h = json.load(open(sti, encoding="utf-8"))
     except (FileNotFoundError, ValueError):
         h = {"maalinger": []}
     dato_feed = FEED.get("hentet")
-    if dato_feed and not any(m["dato"] == dato_feed for m in h["maalinger"]):
+    if dato_feed:
+        h["maalinger"] = [m for m in h["maalinger"] if m["dato"] != dato_feed]
         h["maalinger"].append({"dato": dato_feed, "priser": {
             a["id"]: {"pris": a["pris"], "intro": a.get("intro_pris"), "mdr": a.get("intro_mdr") or 0, "udbyder": a["udbyder"]}
-            for a in FEED.get("abonnementer", []) if a.get("teknologi") == "5g"}})
+            for a in TILBUD}})
         h["maalinger"].sort(key=lambda m: m["dato"])
         json.dump(h, open(sti, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     return h
@@ -297,7 +300,7 @@ def logo(slug, hoejde=22):
         return ""
     hoejde = round(hoejde * s.get("logo_skala", 1))
     b = round(logo_str(s["logo"]) * hoejde / 22)
-    return (f'<img class="logo" src="/assets/logo/{s["logo"]}" alt="{e(s["navn"])}" '
+    return (f'<img class="logo" src="/assets/logo/{s["logo"]}" alt="{e(s["navn"])} 5G-internet" '
             f'width="{b}" height="{hoejde}" loading="lazy" decoding="async">')
 
 
@@ -315,16 +318,18 @@ NAV = [
     ("/5g-udbydere/", "Udbydere"),
     ("/5g-router/", "5G-router"),
     ("/5g-hastighed/", "Hastighed"),
-    ("/5g-eller-fibernet/", "5G eller fiber"),
+    ("/5g-daekning/", "Dækning"),
+    ("/5g-internet-sommerhus/", "Sommerhus"),
 ]
 
 FOD = [
     ("Sammenlign", [("/", "Sammenlign 5G-internet"), ("/billigste-5g-internet/", "Billigste 5G-internet"),
-                    ("/5g-internet-uden-binding/", "5G-internet uden binding"), ("/#daekning", "Mobildækning pr. postnummer")]),
+                    ("/5g-internet-uden-binding/", "5G-internet uden binding"), ("/5g-daekning/", "5G-dækning pr. postnummer"), ("/5g-internet-sommerhus/", "5G-internet i sommerhuset")]),
     ("Udbydere", [("/5g-udbydere/", "Alle 5G-udbydere"), ("/oister-5g-internet/", "Oister 5G-internet"), ("/3-5g-internet/", "3 5G-internet"),
                   ("/telmore-5g-internet/", "Telmore 5G-internet"), ("/hiper-5g-internet/", "Hiper 5G-internet"),
-                  ("/norlys-5g-internet/", "Norlys 5G-internet"), ("/eesy-5g-internet/", "eesy 5G-internet"), ("/callme-5g-internet/", "Call me 5G-internet")]),
-    ("Guides", [("/5g-router/", "5G-router og placering"), ("/5g-hastighed/", "5G-hastighed og data"), ("/5g-eller-fibernet/", "5G eller fibernet?")]),
+                  ("/norlys-5g-internet/", "Norlys 5G-internet"), ("/eesy-5g-internet/", "eesy 5G-internet"), ("/callme-5g-internet/", "Call me 5G-internet"),
+                  ("/duka-5g-internet/", "Duka 5G-internet")]),
+    ("Guides", [("/5g-router/", "5G-router og placering"), ("/5g-hastighed/", "5G-hastighed og data"), ("/5g-eller-fibernet/", "5G eller kabel?")]),
     ("Om", [("/om-siden/", "Om siden og metode"), ("/om-siden/#annoncer", "Annonceoplysning"), ("/privatliv/", "Privatliv og cookies")]),
 ]
 
@@ -346,7 +351,7 @@ def header(sti):
 
 def footer():
     kol = "".join(
-        f'<div><h2 class="fod-h">{e(o)}</h2><ul>' +
+        f'<div><p class="fod-h">{e(o)}</p><ul>' +
         "".join(f'<li><a href="{h}">{e(t)}</a></li>' for h, t in l) + "</ul></div>"
         for o, l in FOD)
     return f"""<footer class="fod" data-fast>
@@ -442,7 +447,7 @@ def tilbudsraekke(a, skjult=False):
     beskriv = f"{a['navn']} · op til {kr(a['ned'])}/{kr(a['op'])} Mbit/s · {g['data'] or 'datagrænse ikke oplyst'} · {'ingen binding' if not a.get('binding') else str(a['binding']) + ' mdr. binding'}"
     return f"""<tr data-tilbud data-udbyder="{e(navn)}" data-beskriv="{e(beskriv)}" data-ned="{a['ned']}" data-binding="{a.get('binding') or 0}" data-aar="{a['aar1']}" data-pris="{a['pris']}" data-intro="{a.get('intro_pris') or 0}" data-mdr="{a.get('intro_mdr') or 0}" data-opr="{a.get('oprettelse') or 0}" data-prov="{1 if a.get('partnerlink') else 0}" data-navn="{e(a['navn'])}" data-op="{a['op']}" data-slut="{e(kampagne_slut_kort(a))}" data-data="{e(g['data'] or 'Ikke oplyst')}" data-fridata="{fri}" data-router="{1 if g['gratis_router'] else 0}" data-bind0="{0 if a.get('binding') else 1}" data-min="{mp if mp is not None else a['pris']}"{' class="foerst"' if a is BILLIGST else ''}{skj}>
  <td class="r-n"><label class="sml-v"><input type="checkbox" aria-label="Sammenlign {e(navn)} {e(a['navn'])}"><span class="nr tal">{{nr}}</span><span class="sml-txt">Sammenlign</span></label></td>
- <th scope="row" class="r-navn-c"><span class="r-navn"><span class="r-logo">{side}</span><small>{e(a['navn'])}</small>{maerke}</span></th>
+ <th scope="row" class="r-navn-c"><span class="r-navn"><span class="r-logo">{side}</span><small>{e(navn)} {e(a['navn'])}</small>{maerke}</span></th>
  <td class="r-c" data-l="Hastighed"><b class="tal">{kr(a['ned'])}/{kr(a['op'])}</b><span class="r-u">Mbit/s op til</span></td>
  <td class="r-c" data-l="Datagrænse">{data}</td>
  <td class="r-c" data-l="Pris pr. md.">{md}</td>
@@ -595,7 +600,7 @@ def delebillede(navn, toplinje, titel, stor, bundlinje):
 
 def byline():
     return (f'<p class="byline">Af <a href="/om-siden/#emil">{e(SITE["ejer"])}</a> · Opdateret '
-            f'<time datetime="{I_DAG_ISO}">{dato(I_DAG_ISO)}</time> · Priserne tjekkes hver nat · '
+            f'<time datetime="{I_DAG_ISO}">{dato(I_DAG_ISO)}</time> · Priserne opdateres to gange i døgnet · '
             f'<a href="/om-siden/#metode">Metode</a></p>')
 
 
@@ -679,7 +684,7 @@ def shell(*, sti, titel, beskrivelse, h1, krumme, indhold, faq=None, noindex=Fal
 <meta name="theme-color" content="#141b33">
 <title>{e(titel)}</title>
 <meta name="description" content="{e(beskrivelse)}">
-<link rel="canonical" href="{BASE}{sti}">
+{'' if noindex else f'<link rel="canonical" href="{BASE}{sti}">'}
 {robots}
 <meta property="og:type" content="website">
 <meta property="og:title" content="{e(titel)}">
@@ -743,35 +748,42 @@ def daekning_afsnit():
     T = sum(x[2] for x in pn); M1 = sum(x[3] for x in pn); M5 = sum(x[4] for x in pn); U = sum(x[5] for x in pn)
     store = [x for x in pn if x[2] >= 2000]
     lav = sorted(store, key=lambda x: (x[3] / x[2], x[7]))[:10]
+    H = sum(x[8] for x in pn) if len(pn[0]) > 8 else 0
+    slaar = sorted([x for x in store if len(x) > 8], key=lambda x: -x[8] / x[2])[:10]
+    rk2 = "".join(f'<tr><th scope="row">{x[0]} {e(x[1])}</th><td class="tal">{kr(x[8])}</td>'
+                  f'<td><span class="dk-bj" aria-hidden="true"><i style="width:{min(100, 100 * x[8] / x[2] * 2):.0f}%"></i></span><span class="tal">{pct(x[8], x[2])} %</span></td></tr>' for x in slaar)
     rk = "".join(f'<tr><th scope="row">{x[0]} {e(x[1])}</th><td class="tal">{kr(x[2])}</td>'
                  f'<td><span class="dk-bj" aria-hidden="true"><i style="width:{100 * x[3] / x[2]:.0f}%"></i></span><span class="tal">{pct(x[3], x[2])} %</span></td>'
                  f'<td class="tal">{kr(x[7])} Mbit/s</td></tr>' for x in lav)
     html_ = f"""<section class="boks-hvid daekning" id="daekning" aria-labelledby="dk-h">
- <h2 id="dk-h">Mobilt bredbånd i Danmark pr. postnummer</h2>
+ <h2 id="dk-h">5G-dækning og mobilt bredbånd pr. postnummer</h2>
  <p class="tab-under">Mine beregninger på {e(SITE['bbk']['kilde'])}: {kr(T)} adresser i {len(pn)} postnumre.</p>
- <div class="dk-kpi"><div><b class="tal">{pct(M1, T)} %</b>af adresserne har mobilt bredbånd på mindst 100 Mbit/s</div><div><b class="tal">{pct(M5, T)} %</b>har mindst 500 Mbit/s</div><div><b class="tal">{kr(U)}</b>adresser har hverken fiber, kabel-tv-net eller kobber</div></div>
+ <div class="dk-kpi"><div><b class="tal">{pct(M1, T)} %</b>af adresserne har mobilt bredbånd på mindst 100 Mbit/s</div><div><b class="tal">{pct(M5, T)} %</b>har mindst 500 Mbit/s</div><div><b class="tal">{kr(H)}</b>adresser kan få hurtigere mobilt bredbånd end nogen fast forbindelse</div></div>
  <div class="dk-g">
   <div>
    <div class="dk-felt"><label for="dk-s" class="sr">Postnummer</label><input id="dk-s" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="Postnummer, fx 7100"><button type="button" class="adr-knap">Vis tal</button></div>
    <div class="dk-res" aria-live="polite"><p class="dk-tom">Skriv fire cifre, så ser du mobilhastighederne i postnummeret.</p></div>
-   <p class="dk-n">Tallene dækker hele postnummeret. Din egen adresse slår du op i <a href="#adr-felt">feltet øverst på siden</a>.</p>
+   <p class="dk-n">Tallene dækker hele postnummeret. Din egen adresse slår du op i <a href="#dk-adr">feltet øverst på siden</a>.</p>
   </div>
   <div>
    <h3>Postnumre med lavest andel over 100 Mbit/s (over 2.000 adresser)</h3>
    <table class="enkel dk-t"><thead><tr><th scope="col">Postnummer</th><th scope="col">Adresser</th><th scope="col">Mindst 100 Mbit/s</th><th scope="col">Median</th></tr></thead><tbody>{rk}</tbody></table>
   </div>
  </div>
+ {f"""<h3 id="mobil-hurtigst">Her er mobilt bredbånd hurtigere end kablet</h3>
+ <p>På {kr(H)} adresser ({pct(H, T)} %) giver kortlægningen en højere hastighed for mobilt bredbånd end for den hurtigste faste forbindelse. {kr(U)} af dem har slet ingen fast forbindelse registreret. Andelen er størst i postnumrene herunder.</p>
+ <table class="enkel dk-t"><thead><tr><th scope="col">Postnummer</th><th scope="col">Adresser</th><th scope="col">Andel hvor mobil er hurtigst</th></tr></thead><tbody>{rk2}</tbody></table>""" if H else ""}
  <h3>Hvordan tallene er regnet</h3>
  <p>Kortlægningen giver hver adresse en højeste hastighed for mobilt bredbånd, som teleselskaberne har beregnet til udendørs brug. Den skiller ikke 4G og 5G ad, så tallene gælder mobilt bredbånd samlet. Indendørs kan hastigheden være lavere. Kommunenavnet er den kommune, hvor de fleste adresser i postnummeret ligger.</p>
  <div class="dk-dl"><a class="knap knap-alm" href="/assets/mobilt-bredbaand-postnumre.csv" download>Hent alle {len(pn)} postnumre som CSV</a>
  <p class="dk-cit" id="daekning-brug"><b>Må tallene bruges?</b> Ja, også i artikler, når du skriver »Kilde: 5goverblik.dk på baggrund af Digitaliseringsstyrelsens Bredbåndskortlægning« og linker hertil.</p></div>
 </section>"""
     ld = {"@context": "https://schema.org", "@type": "Dataset", "name": "Mobilt bredbånd pr. postnummer i Danmark",
-          "description": f"Andel af adresser med mobilt bredbånd på mindst 100 og 500 Mbit/s og medianhastighed i {len(pn)} postnumre, regnet ud fra Bredbåndskortlægningen.",
-          "url": BASE + "/#daekning", "creator": ORG, "isBasedOn": "https://tjekditnet.dk/",
+          "description": f"Andel af adresser med mobilt bredbånd på mindst 100 og 500 Mbit/s, medianhastighed og antal adresser, hvor mobilt bredbånd er hurtigere end fast net, i {len(pn)} postnumre. Regnet ud fra Bredbåndskortlægningen.",
+          "url": BASE + "/5g-daekning/", "creator": ORG, "isBasedOn": "https://tjekditnet.dk/",
           "spatialCoverage": "Danmark", "dateModified": I_DAG_ISO,
           "license": {"@type": "CreativeWork", "name": "Fri brug med kildehenvisning til 5goverblik.dk og Digitaliseringsstyrelsens Bredbåndskortlægning",
-                      "url": BASE + "/#daekning-brug"},
+                      "url": BASE + "/5g-daekning/#daekning-brug"},
           "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": BASE + "/assets/mobilt-bredbaand-postnumre.csv"}]}
     return html_, ld
 
@@ -783,9 +795,10 @@ def skriv_daekning():
     with open(os.path.join(ROD, "assets", "daekning.json"), "w", encoding="utf-8") as f:
         json.dump({x[0]: x[1:] for x in pn}, f, ensure_ascii=False, separators=(",", ":"))
     with open(os.path.join(ROD, "assets", "mobilt-bredbaand-postnumre.csv"), "w", encoding="utf-8-sig") as f:
-        f.write("postnummer;kommune;adresser;mindst_100_mbit;andel_100_pct;mindst_500_mbit;andel_500_pct;uden_fast_net;hoejeste_mobil_mbit;median_mobil_mbit\n")
+        f.write("postnummer;kommune;adresser;mindst_100_mbit;andel_100_pct;mindst_500_mbit;andel_500_pct;uden_fast_net;hoejeste_mobil_mbit;median_mobil_mbit;mobil_hurtigere_end_fast;andel_mobil_hurtigst_pct\n")
         for x in pn:
-            f.write(f"{x[0]};{x[1]};{x[2]};{x[3]};{pct(x[3], x[2])};{x[4]};{pct(x[4], x[2])};{x[5]};{x[6]};{x[7]}\n")
+            h = x[8] if len(x) > 8 else 0
+            f.write(f"{x[0]};{x[1]};{x[2]};{x[3]};{pct(x[3], x[2])};{x[4]};{pct(x[4], x[2])};{x[5]};{x[6]};{x[7]};{h};{pct(h, x[2])}\n")
 
 
 def adr_felt(fid, eks=None, knap="Tjek adressen"):

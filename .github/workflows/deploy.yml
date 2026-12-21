@@ -97,7 +97,7 @@ jobs:
       - name: Tjek at siden svarer 200
         run: |
           sleep 10
-          for u in / /billigste-5g-internet/ /5g-internet-uden-binding/ /5g-udbydere/ /5g-router/ /5g-hastighed/ /5g-eller-fibernet/ /om-siden/ /assets/css/site.min.css /sitemap.xml; do
+          for u in / /billigste-5g-internet/ /5g-internet-uden-binding/ /5g-udbydere/ /5g-router/ /5g-hastighed/ /5g-eller-fibernet/ /5g-daekning/ /5g-internet-sommerhus/ /duka-5g-internet/ /om-siden/ /assets/css/site.min.css /sitemap.xml; do
             k=$(curl -s -o /dev/null -w '%{http_code}' "https://5goverblik.dk$u")
             echo "$u $k"; [ "$k" = "200" ] || exit 1
           done

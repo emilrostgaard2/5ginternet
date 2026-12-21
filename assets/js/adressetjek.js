@@ -325,7 +325,7 @@ function init(rod) {
   function tabelTekst(tekst, f) {
     var ned = f[5] || 0;
     return "<b>" + esc(tekst) + "</b>: " + (ned > 0 ? "mobilt bredbånd op til " + kr(ned) + " Mbit/s udendørs ifølge kortlægningen." +
-      (ned < 100 ? ' <a href="/5g-eller-fibernet/">Se alternativerne</a>.' : " Alle 5G-tilbud i tabellen kan bruges dér.") : "ingen mobilhastighed registreret.");
+      (ned < 100 ? ' <a href="/5g-eller-fibernet/">Se alternativerne</a>.' : " Alle 5G-tilbud kan bruges dér.") : "ingen mobilhastighed registreret.");
   }
   function tabelResultat(f) {
     if (window.fnoSaetMaks) window.fnoSaetMaks(0);
