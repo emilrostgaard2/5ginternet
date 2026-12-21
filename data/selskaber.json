@@ -1,0 +1,220 @@
+{
+ "_om": "Selskaber med 5G-internet til hjemmet. 'provision' styrer link-typen. 'fakta' er kun oplysninger fra selskabets egen side (fakta_url, aflæst fakta_aflaest); None vises som »Ikke oplyst«. 'logo_kilde' er hvor _build/hent_logoer.py henter logoet på selskabets egen side. 'side' giver selskabet en egen underside.",
+ "selskaber": [
+  {
+   "slug": "oister",
+   "navn": "Oister",
+   "logo": "oister.svg",
+   "logo_kilde": {
+    "type": "fil",
+    "url": "https://www.oister.dk/globalassets/start/logo.svg"
+   },
+   "logo_skala": 1,
+   "hjemmeside": "https://www.oister.dk/",
+   "provision": true,
+   "side": true,
+   "fakta": {
+    "router": "Lånerouter, sendes retur ved opsigelse",
+    "data": "Fri data",
+    "opsigelse": null,
+    "levering": "Returfragt for routeren er betalt af Oister",
+    "hastighed": "25-954 Mbit/s ned og 23-94 Mbit/s op ved udendørs brug",
+    "kundeservice": null,
+    "ekstra": "Tilbuddet gælder til og med 4. januar 2027"
+   },
+   "fakta_url": "https://www.oister.dk/internet/5g/",
+   "fakta_aflaest": "2026-12-21"
+  },
+  {
+   "slug": "3",
+   "navn": "3",
+   "logo": "3.svg",
+   "logo_kilde": {
+    "type": "inline",
+    "url": "https://www.3.dk/",
+    "viewbox": "0 0 37 44"
+   },
+   "logo_skala": 1,
+   "hjemmeside": "https://www.3.dk/",
+   "provision": true,
+   "side": true,
+   "fakta": {
+    "router": "Gratis lånerouter",
+    "data": "Ubegrænset data",
+    "opsigelse": null,
+    "levering": "Bestil i dag, online i morgen",
+    "hastighed": "25-954 Mbit/s ned og 23-94 Mbit/s op ved udendørs brug",
+    "kundeservice": null,
+    "ekstra": "30 dages tilfredshedsgaranti. Tilbuddet gælder ved nyoprettelse til og med 27. december 2026"
+   },
+   "fakta_url": "https://www.3.dk/internet/3internet/kampagne",
+   "fakta_aflaest": "2026-12-21"
+  },
+  {
+   "slug": "eesy",
+   "navn": "eesy",
+   "logo": "eesy.svg",
+   "logo_kilde": {
+    "type": "inline",
+    "url": "https://eesy.dk/",
+    "viewbox": "0 0 600 155.62"
+   },
+   "logo_skala": 1,
+   "hjemmeside": "https://eesy.dk/",
+   "provision": true,
+   "side": true,
+   "fakta": {
+    "router": "5G-lånerouter",
+    "data": "Ubegrænset data",
+    "opsigelse": null,
+    "levering": null,
+    "hastighed": null,
+    "kundeservice": null,
+    "ekstra": "eesy skriver, at nettet dækker 99,7 % af Danmark med 5G"
+   },
+   "fakta_url": "https://eesy.dk/rabat/5g-internet",
+   "fakta_aflaest": "2026-12-21",
+   "net": "TDC NET"
+  },
+  {
+   "slug": "callme",
+   "navn": "Call me",
+   "logo": "callme.svg",
+   "logo_kilde": {
+    "type": "fil",
+    "url": "https://www.callme.dk/globalassets/callme/new-brand-identity/logo-callme-2023.svg"
+   },
+   "logo_skala": 1,
+   "hjemmeside": "https://www.callme.dk/",
+   "provision": true,
+   "side": true,
+   "fakta": {
+    "router": "Trådløs lånerouter til 0 kr.",
+    "data": null,
+    "opsigelse": null,
+    "levering": "Call me skriver, at du er online på 5 minutter",
+    "hastighed": "Vises efter adresse",
+    "kundeservice": null,
+    "ekstra": "30 kr. rabat om måneden, hvis du også har mobilabonnement hos Call me"
+   },
+   "fakta_url": "https://www.callme.dk/abonnementer/bredbaand/",
+   "fakta_aflaest": "2026-12-21",
+   "feed_note": "Call me viser først den endelige pris og hastighed, når du har skrevet din adresse på deres side."
+  },
+  {
+   "slug": "norlys",
+   "navn": "Norlys",
+   "logo": "norlys.svg",
+   "logo_kilde": null,
+   "logo_skala": 1,
+   "hjemmeside": "https://norlys.dk/",
+   "provision": true,
+   "side": true,
+   "fakta": {
+    "router": "Lånerouter med i prisen",
+    "data": null,
+    "opsigelse": "1 måneds opsigelse efter bindingen",
+    "levering": "14 dages fortrydelsesret",
+    "hastighed": "Op til 700 Mbit/s",
+    "kundeservice": null,
+    "ekstra": "30 kr. samlerabat om måneden med mobilabonnement hos Norlys. Introprisen gælder til og med 31. januar 2027"
+   },
+   "fakta_url": "https://shop.norlys.dk/internet/5g-internet/",
+   "fakta_aflaest": "2026-12-21"
+  },
+  {
+   "slug": "telmore",
+   "navn": "Telmore",
+   "logo": "telmore.svg",
+   "logo_kilde": {
+    "type": "symbol",
+    "url": "https://www.telmore.dk/icons.svg",
+    "id": "logo-telmore"
+   },
+   "logo_skala": 1,
+   "hjemmeside": "https://www.telmore.dk/",
+   "provision": true,
+   "side": true,
+   "fakta": {
+    "router": "5G-lånerouter",
+    "data": "Fri data",
+    "opsigelse": "Du skal selv opsige dit nuværende internet",
+    "levering": null,
+    "hastighed": "Op til 1.000 Mbit/s",
+    "kundeservice": null,
+    "ekstra": "Introprisen gælder kun nye internetkunder"
+   },
+   "fakta_url": "https://www.telmore.dk/internet-5g-affiliate",
+   "fakta_aflaest": "2026-12-21"
+  },
+  {
+   "slug": "hiper",
+   "navn": "Hiper",
+   "logo": "hiper.svg",
+   "logo_kilde": null,
+   "logo_skala": 1,
+   "hjemmeside": "https://www.hiper.dk/",
+   "provision": true,
+   "side": true,
+   "fakta": {
+    "router": "Trådløs wifi-lånerouter",
+    "data": "Fri data",
+    "opsigelse": null,
+    "levering": "Oprettelse og forsendelse 0 kr.",
+    "hastighed": "Op til 1000/100 Mbit/s",
+    "kundeservice": null,
+    "ekstra": "Hiper skriver, at 5G-hastigheden bygger på udendørs dækning og påvirkes af terræn og bebyggelse"
+   },
+   "fakta_url": "https://www.hiper.dk/bredbaand",
+   "fakta_aflaest": "2026-12-21",
+   "net": "TDC NET"
+  },
+  {
+   "slug": "duka",
+   "navn": "Duka",
+   "logo": "duka.svg",
+   "logo_kilde": {
+    "type": "inline",
+    "url": "https://www.dukatale.dk/",
+    "viewbox": "0 0 523.042 281.228"
+   },
+   "logo_skala": 1,
+   "hjemmeside": "https://www.dukatale.dk/",
+   "provision": true,
+   "side": false,
+   "fakta": {
+    "router": null,
+    "data": "Fri data",
+    "opsigelse": null,
+    "levering": null,
+    "hastighed": null,
+    "kundeservice": "77 34 18 18",
+    "ekstra": "Duka skriver: ingen binding og ingen gebyrer"
+   },
+   "fakta_url": "https://www.dukatale.dk/internetabonnementer",
+   "fakta_aflaest": "2026-12-21"
+  },
+  {
+   "slug": "yousee",
+   "navn": "YouSee",
+   "logo": "yousee.svg",
+   "logo_kilde": null,
+   "logo_skala": 1,
+   "hjemmeside": "https://yousee.dk/",
+   "provision": true,
+   "side": false,
+   "fakta": {
+    "router": null,
+    "data": null,
+    "opsigelse": null,
+    "levering": null,
+    "hastighed": null,
+    "kundeservice": null,
+    "ekstra": null
+   },
+   "fakta_url": null,
+   "fakta_aflaest": "2026-12-21"
+  }
+ ],
+ "uden_offentlig_pris": []
+}

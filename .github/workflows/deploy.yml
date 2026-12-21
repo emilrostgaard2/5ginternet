@@ -1,0 +1,109 @@
+name: Upload 5goverblik.dk til Simply
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 4,16 * * *'
+  workflow_dispatch:
+concurrency:
+  group: deploy-5goverblik
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Hent 5G-tilbud fra Adtraction
+        env:
+          ADTRACTION_CHANNEL_ID: ${{ secrets.ADTRACTION_CHANNEL_ID }}
+        # Fejler feedet, bygges siden med gårsdagens tilbud.
+        continue-on-error: true
+        run: python3 _build/bredbaand.py
+
+      - name: Pillow og cairosvg til delebilleder og logoer
+        run: pip install -q pillow cairosvg
+
+      - name: Hent manglende logoer fra selskabernes sider
+        continue-on-error: true
+        run: python3 _build/hent_logoer.py
+
+      - name: Byg siderne
+        run: python3 _build/build.py
+
+      - name: Validér
+        run: python3 _build/validate.py
+
+      - name: Skriv API-nøgle til serveren (ikke i git)
+        env:
+          UID_: ${{ secrets.TJEKDITNET_UID }}
+        run: |
+          if [ -n "$UID_" ]; then
+            printf '<?php\n$TJEKDITNET_UID = %s;\n' "$(python3 -c 'import json,os;print(json.dumps(os.environ["UID_"]))')" > api/config.php
+          fi
+
+      - name: Upload med lftp
+        timeout-minutes: 20
+        env:
+          SERVER: ${{ secrets.FTP_SERVER }}
+          BRUGER: ${{ secrets.FTP_USERNAME }}
+          KODE: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y lftp
+          lftp -c "
+            set ftp:ssl-allow no; set ftp:passive-mode true;
+            set net:max-retries 2; set net:timeout 20;
+            set mirror:parallel-transfer-count 3; set xfer:clobber true;
+            open -u '$BRUGER','$KODE' '$SERVER';
+            mirror --reverse --only-newer --verbose=1 \
+              --exclude '^[.]git/' --exclude '^[.]github/' --exclude '^_build/' --exclude '^data/' \
+              --exclude '^_raw_logo/' --exclude '^assets/adr/' --exclude '^api/cache/' \
+              --exclude '^[.]gitignore' --exclude-glob '*.md' \
+              ./ public_html/;
+          "
+
+      - name: Tjek at siden svarer 200
+        run: |
+          sleep 10
+          for u in / /billigste-5g-internet/ /5g-internet-uden-binding/ /5g-udbydere/ /5g-router/ /5g-hastighed/ /5g-eller-fibernet/ /om-siden/ /assets/css/site.min.css /sitemap.xml; do
+            k=$(curl -s -o /dev/null -w '%{http_code}' "https://5goverblik.dk$u")
+            echo "$u $k"; [ "$k" = "200" ] || exit 1
+          done
+          # http og www skal sende videre med 301
+          for u in http://5goverblik.dk/ https://www.5goverblik.dk/; do
+            k=$(curl -s -o /dev/null -w '%{http_code}' "$u")
+            echo "$u $k"; [ "$k" = "301" ] || exit 1
+          done
+          k=$(curl -s -o /dev/null -w '%{http_code}' "https://5goverblik.dk/findes-ikke/"); echo "404-test $k"; [ "$k" = "404" ] || exit 1
+
+      - name: Gem 5G-tilbud, prishistorik og logoer i repoet
+        run: |
+          git config user.name "5goverblik-bot"
+          git config user.email "bot@5goverblik.dk"
+          cp data/bredbaand.json /tmp/bb.json
+          cp data/prishistorik.json /tmp/ph.json
+          mkdir -p /tmp/logo && cp -r assets/logo/. /tmp/logo/
+          for forsoeg in 1 2 3; do
+            git fetch origin main && git reset --hard origin/main
+            cp /tmp/bb.json data/bredbaand.json
+            cp -rn /tmp/logo/. assets/logo/
+            python3 - <<'PY'
+          import json
+          ny = json.load(open("/tmp/ph.json")); gl = json.load(open("data/prishistorik.json"))
+          d = {m["dato"]: m for m in gl["maalinger"]}; d.update({m["dato"]: m for m in ny["maalinger"]})
+          ny["maalinger"] = [d[k] for k in sorted(d)]
+          json.dump(ny, open("data/prishistorik.json", "w"), ensure_ascii=False, indent=0)
+          PY
+            git add data/bredbaand.json data/prishistorik.json assets/logo
+            git diff --staged --quiet && exit 0
+            git commit -m "5G-tilbud og prishistorik opdateret $(date -u +%Y-%m-%d\ %H:%M)"
+            git push origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1

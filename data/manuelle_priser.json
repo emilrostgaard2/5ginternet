@@ -1,0 +1,105 @@
+{
+ "_om": "5G-priser lagt ind i hånden fra selskabernes egne sider. 'tilbud' er hele tilbud, der ikke står i Adtraction-feedet, med samme felter som feedet plus provision, kilde, url, aflaest, udloeber og robot_tekst. 'rettelser' retter et tilbud fra feedet, når selskabets egen side siger noget andet: 'match' finder tilbuddet, 'saet' er de nye værdier. Alt falder selv væk efter udløbsdatoen. Prisrobotten (_build/prisrobot.py) forlænger udløbet med 14 dage, når tekststykkerne i robot_tekst stadig står inden for 400 tegn af hinanden på siden.",
+ "tilbud": [],
+ "rettelser": [
+  {
+   "udbyder": "oister",
+   "match": {
+    "id": "bb-125052"
+   },
+   "saet": {
+    "intro_mdr": 10
+   },
+   "note": "Feedet siger 9 mdr. til 179 kr. Siden siger 10 mdr. Tilbuddet gælder t.o.m. 4. januar 2027.",
+   "kilde": "oister.dk",
+   "url": "https://www.oister.dk/internet/5g/",
+   "aflaest": "2026-12-21",
+   "udloeber": "2027-01-04",
+   "robot_tekst": [
+    "Første 10 mdr",
+    "279"
+   ]
+  },
+  {
+   "udbyder": "eesy",
+   "match": {
+    "id": "bb-12546"
+   },
+   "saet": {
+    "pris": 319,
+    "intro_pris": 99,
+    "intro_mdr": 3,
+    "data": "fri"
+   },
+   "note": "Feedet siger 179 kr. i 6 mdr. og 299 kr. derefter. Siden siger 99 kr. i 3 mdr., derefter 319 kr., mindstepris 1.254 kr., ubegrænset data.",
+   "kilde": "eesy.dk",
+   "url": "https://eesy.dk/rabat/5g-internet",
+   "aflaest": "2026-12-21",
+   "udloeber": "2027-01-04",
+   "robot_tekst": [
+    "Første 3 mdr",
+    "Herefter 319"
+   ]
+  },
+  {
+   "udbyder": "norlys",
+   "match": {
+    "id": "bb-878086"
+   },
+   "saet": {
+    "intro_pris": 229,
+    "intro_mdr": 12,
+    "oprettelse": 0
+   },
+   "note": "Feedet siger 199 kr. i 6 mdr. og 99 kr. i oprettelse. Siden siger 229 kr. i 12 mdr., gratis oprettelse, mindstepris 1.374 kr. Gælder t.o.m. 31.1.2027.",
+   "kilde": "shop.norlys.dk",
+   "url": "https://shop.norlys.dk/internet/5g-internet/",
+   "aflaest": "2026-12-21",
+   "udloeber": "2027-01-04",
+   "robot_tekst": [
+    "229 kr./md. i 12 mdr",
+    "Min. pris i 6 mdr. 1.374"
+   ]
+  },
+  {
+   "udbyder": "hiper",
+   "match": {
+    "id": "bb-566679"
+   },
+   "saet": {
+    "intro_pris": 199,
+    "intro_mdr": 6,
+    "ned": 1000,
+    "op": 100,
+    "data": "fri"
+   },
+   "note": "Feedet siger 99 kr. i 3 mdr. og 200/100 Mbit/s. Siden siger 199 kr. i 6 mdr., op til 1000/100 Mbit/s, fri data, mindstepris 1.194 kr.",
+   "kilde": "hiper.dk",
+   "url": "https://www.hiper.dk/bredbaand",
+   "aflaest": "2026-12-21",
+   "udloeber": "2027-01-04",
+   "robot_tekst": [
+    "Min. pris 6 mdr. til 1.194",
+    "Op til 1000/100"
+   ]
+  },
+  {
+   "udbyder": "telmore",
+   "match": {
+    "id": "bb-657087"
+   },
+   "saet": {
+    "data": "fri"
+   },
+   "note": "Feedet nævner ikke datagrænsen. Siden siger fri data, 99 kr. i 4 mdr., derefter 319 kr., mindstepris 1.034 kr.",
+   "kilde": "telmore.dk",
+   "url": "https://www.telmore.dk/internet-5g-affiliate",
+   "aflaest": "2026-12-21",
+   "udloeber": "2027-01-04",
+   "robot_tekst": [
+    "Fri Data",
+    "319 kr./md"
+   ]
+  }
+ ]
+}

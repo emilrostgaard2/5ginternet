@@ -1,0 +1,32 @@
+name: Logoer
+# Henter selskabernes logoer fra deres egne sider (se _build/hent_logoer.py),
+# laver PNG-udgaver til produkt-schema og gemmer dem i repoet.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['data/selskaber.json', '_build/hent_logoer.py']
+permissions:
+  contents: write
+jobs:
+  hent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q pillow cairosvg
+      - name: Hent logoer
+        continue-on-error: true
+        run: python3 _build/hent_logoer.py
+      - name: Gem logoer
+        run: |
+          git config user.name "5goverblik-bot"
+          git config user.email "bot@5goverblik.dk"
+          git add assets/logo
+          git diff --cached --quiet && exit 0
+          git commit -m "Logoer hentet fra selskabernes sider"
+          for n in 1 2 3; do git pull --rebase origin main && git push && exit 0; sleep 5; done
+          exit 1

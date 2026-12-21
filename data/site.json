@@ -1,0 +1,18 @@
+{
+ "domaene": "5goverblik.dk",
+ "navn": "5goverblik",
+ "ejer": "Emil Rostgaard",
+ "firma": "Emro Media",
+ "cvr": "46727533",
+ "kontakt": "kontakt@5goverblik.dk",
+ "bbk": {
+  "aar": 2026,
+  "kilde": "Digitaliseringsstyrelsen, Bredbåndskortlægning 2026",
+  "adresser_mio": 2.45
+ },
+ "tjekditnet_api": false,
+ "data_verificeret": true,
+ "soestersider": {
+  "fiber": "https://fibernetoverblik.dk/"
+ }
+}
