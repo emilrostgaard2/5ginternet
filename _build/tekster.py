@@ -732,7 +732,9 @@ def mod_fiber(c):
            _p("Har du fiberstik i boligen, er det svært at slå på stabilitet og upload. Arbejder du hjemme med store filer eller mange videomøder, "
               "eller spiller du online, er den faste forbindelse det tryggeste valg.",
               f'Fibernet sammenligner jeg på søstersiden <a href="{e(fib)}" rel="noopener" target="_blank">fibernetoverblik.dk</a>, '
-              "hvor du kan se priserne på din adresse.") + "</section>" +
+              "hvor du kan se priserne på din adresse.",
+              f'Er du i tvivl om typen, kan du sammenligne fiber, kabel og 5G samlet på <a href="{e(c["SITE"]["soestersider"]["bredbaand"])}" rel="noopener">bredbaandoverblik.dk</a>. '
+              "Den side ejer jeg også.") + "</section>" +
            '<section class="boks-hvid"><h2>Kan jeg have begge dele?</h2>' +
            _p("Ja. Nogle beholder 5G som reserve eller i sommerhuset og har fibernet derhjemme. "
               'Vælg i så fald et 5G-tilbud uden binding, så du kan stoppe, når du vil. Se <a href="/5g-internet-uden-binding/">dem her</a>.') + "</section>")

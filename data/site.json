@@ -13,6 +13,7 @@
  "tjekditnet_api": false,
  "data_verificeret": true,
  "soestersider": {
-  "fiber": "https://fibernetoverblik.dk/"
+  "fiber": "https://fibernetoverblik.dk/",
+  "bredbaand": "https://bredbaandoverblik.dk/"
  }
 }

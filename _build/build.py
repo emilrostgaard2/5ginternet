@@ -349,13 +349,19 @@ def header(sti):
 </header>"""
 
 
+def soester(noegle):
+    """Link til en af ejerens egne søstersider. Ejerskabet skal altid fremgå af teksten omkring linket."""
+    u = SITE["soestersider"][noegle]
+    return f'<a href="{e(u)}" rel="noopener">{e(u.split("//")[1].strip("/"))}</a>'
+
+
 def footer():
     kol = "".join(
         f'<div><p class="fod-h">{e(o)}</p><ul>' +
         "".join(f'<li><a href="{h}">{e(t)}</a></li>' for h, t in l) + "</ul></div>"
         for o, l in FOD)
     return f"""<footer class="fod" data-fast>
- <div class="w fod-in"><div class="fod-om"><p class="mærke mærke-lys"><svg class="mærke-ikon" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#4338ca"/><circle cx="28" cy="28" r="14" fill="none" stroke="#fff" stroke-width="5.5"/><path d="M38.5 38.5L50 50" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M22 33v-4M28 33v-9M34 33v-14" stroke="#ff8a5c" stroke-width="4" stroke-linecap="round"/></svg><span class="mærke-t">5g<span>overblik</span></span></p><p>5goverblik sammenligner udelukkende 5G-internet til hjemmet. Siden ejes af {e(SITE['firma'])}, {cvr_link()}. Ved hvert tilbud kan du se, om knappen er et annoncelink, som giver mig provision.</p></div>{kol}</div>
+ <div class="w fod-in"><div class="fod-om"><p class="mærke mærke-lys"><svg class="mærke-ikon" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#4338ca"/><circle cx="28" cy="28" r="14" fill="none" stroke="#fff" stroke-width="5.5"/><path d="M38.5 38.5L50 50" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M22 33v-4M28 33v-9M34 33v-14" stroke="#ff8a5c" stroke-width="4" stroke-linecap="round"/></svg><span class="mærke-t">5g<span>overblik</span></span></p><p>5goverblik sammenligner udelukkende 5G-internet til hjemmet. Siden ejes af {e(SITE['firma'])}, {cvr_link()}. Ved hvert tilbud kan du se, om knappen er et annoncelink, som giver mig provision.</p><p>Jeg står også bag {soester('bredbaand')} og {soester('fiber')}.</p></div>{kol}</div>
 </footer>"""
 
 
@@ -609,7 +615,8 @@ def kildeliste(html_):
     set_ = []
     for m in re.finditer(r'<a href="(https?://[^"]+)" rel="noopener"[^>]*>', html_):
         u = html.unescape(m.group(1))
-        if u not in set_:
+        # Egne søstersider er ikke kilder
+        if u not in set_ and u not in SITE["soestersider"].values():
             set_.append(u)
     if not set_:
         return ""
