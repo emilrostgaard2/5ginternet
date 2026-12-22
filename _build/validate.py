@@ -23,8 +23,8 @@ FORBUDT = ["afgørende", "uanset om du", "skræddersyet", "i sidste ende", "kort
 SAMMENLIGNERE = ["internet-udbydere.dk", "bredbaandsguiden", "tjekbredbaand", "giraffy", "pricerunner",
                  "mobilsiden.dk", "samlino", "bytt.no", "telemobil.dk", "bredbaand.dk", "speedtest", "mybestsim",
                  "internetudbyder"]
-# Ejerens egne søstersider må linkes i footeren og i teksten på siden om 5G eller fibernet, ingen andre steder
-SOESTER = {"fibernetoverblik.dk": "/5g-eller-fibernet/", "bredbaandoverblik.dk": "/5g-eller-fibernet/"}
+# Ejerens egne søstersider må kun linkes i forfatterboksen på forsiden
+SOESTER = {"fibernetoverblik.dk": "/", "bredbaandoverblik.dk": "/"}
 SAETNINGER = {}
 
 fejl = []
@@ -242,7 +242,7 @@ def main():
 
         # ---- 5goverblik-regler
         for _dom, _sti in SOESTER.items():
-            if re.search(r'href="https?://(www\.)?' + re.escape(_dom), re.sub(r"<footer.*?</footer>", "", html, flags=re.S)) and url != _sti:
+            if _dom in "".join(a["href"] for a in p.links) and url != _sti:
                 fejl.append(f"{url}: link til {_dom} hører kun til på {_sti}")
         # Fiberord på andre sider end sammenligningen giver kannibalisering med fibernetoverblik.dk
         if url not in ("/5g-eller-fibernet/", "/om-siden/") and len(re.findall(r"\bfiber", titel + " " + p.beskrivelse + " " + " ".join(p.h1), re.I)):

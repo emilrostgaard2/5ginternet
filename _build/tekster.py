@@ -704,7 +704,6 @@ def hastighed(c):
 def mod_fiber(c):
     kr, e, T = c["kr"], c["e"], c["TILBUD"]
     D = c["DAEKNING"]
-    fib = c["SITE"].get("soestersider", {}).get("fiber", "https://fibernetoverblik.dk/")
     lav = min((a.get("intro_pris") or a["pris"]) for a in T)
     ks = ("Vælg 5G, hvis du vil i gang i morgen uden gravearbejde, gerne vil kunne flytte forbindelsen, eller ikke kan få fibernet. "
           "Vælg fibernet, hvis det ligger på adressen, og du har brug for høj upload og stabil hastighed om aftenen. "
@@ -730,11 +729,7 @@ def mod_fiber(c):
            _p('Start med at <a href="/">slå din adresse op</a>, så du ved, hvad mobilnettet kan levere hos dig.') + "</section>" +
            '<section class="boks-hvid"><h2>Når fibernet er bedre</h2>' +
            _p("Har du fiberstik i boligen, er det svært at slå på stabilitet og upload. Arbejder du hjemme med store filer eller mange videomøder, "
-              "eller spiller du online, er den faste forbindelse det tryggeste valg.",
-              f'Fibernet sammenligner jeg på søstersiden <a href="{e(fib)}" rel="noopener" target="_blank">fibernetoverblik.dk</a>, '
-              "hvor du kan se priserne på din adresse.",
-              f'Er du i tvivl om typen, kan du sammenligne fiber, kabel og 5G samlet på <a href="{e(c["SITE"]["soestersider"]["bredbaand"])}" rel="noopener">bredbaandoverblik.dk</a>. '
-              "Den side ejer jeg også.") + "</section>" +
+              "eller spiller du online, er den faste forbindelse det tryggeste valg.") + "</section>" +
            '<section class="boks-hvid"><h2>Kan jeg have begge dele?</h2>' +
            _p("Ja. Nogle beholder 5G som reserve eller i sommerhuset og har fibernet derhjemme. "
               'Vælg i så fald et 5G-tilbud uden binding, så du kan stoppe, når du vil. Se <a href="/5g-internet-uden-binding/">dem her</a>.') + "</section>")
@@ -770,7 +765,7 @@ def om_siden(c):
               "Rækkefølgen i tabellerne er efter pris. Koster to tilbud præcis det samme, står annoncøren først. Det er den eneste fordel, en annoncør får.",
               "Selskaber, jeg ikke får provision fra, får et almindeligt link og teksten »Jeg får ikke provision fra« ved tilbuddet.") + "</section>" +
            f'<section class="boks-hvid" id="emil"><h2>Om {e(SITE["ejer"])}</h2>' +
-           _p(f"Jeg driver 5goverblik gennem {e(SITE['firma'])}. Jeg står også bag fibernetoverblik.dk og telemobil.dk, som er bygget på samme måde.",
+           _p(f"Jeg driver 5goverblik gennem {e(SITE['firma'])}.",
               f'Finder du en fejl, så skriv til {e(SITE["kontakt"])}. Jeg retter den hurtigst muligt.') + "</section>")
     c["shell"](sti="/om-siden/", titel="Om 5goverblik: metode, regler og annoncer",
                beskrivelse=("Sådan sammenligner 5goverblik 5G-internet: hvor priserne kommer fra, hvordan de kontrolleres, "
