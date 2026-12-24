@@ -194,6 +194,71 @@
 "udbyder": "yousee"
 }
 }
+},
+{
+"dato": "2026-12-24",
+"priser": {
+"bb-1239821": {
+"pris": 199,
+"intro": 99,
+"mdr": 3,
+"udbyder": "callme"
+},
+"bb-125052": {
+"pris": 279,
+"intro": 179,
+"mdr": 10,
+"udbyder": "oister"
+},
+"bb-12384324": {
+"pris": 299,
+"intro": 149,
+"mdr": 6,
+"udbyder": "3"
+},
+"bb-878086": {
+"pris": 299,
+"intro": 229,
+"mdr": 12,
+"udbyder": "norlys"
+},
+"bb-123982": {
+"pris": 279,
+"intro": 189,
+"mdr": 6,
+"udbyder": "callme"
+},
+"bb-657087": {
+"pris": 319,
+"intro": 99,
+"mdr": 4,
+"udbyder": "telmore"
+},
+"bb-437571": {
+"pris": 249,
+"intro": null,
+"mdr": 0,
+"udbyder": "duka"
+},
+"bb-566679": {
+"pris": 299,
+"intro": 199,
+"mdr": 6,
+"udbyder": "hiper"
+},
+"bb-12546": {
+"pris": 319,
+"intro": 99,
+"mdr": 3,
+"udbyder": "eesy"
+},
+"bb-370680": {
+"pris": 349,
+"intro": 149,
+"mdr": 3,
+"udbyder": "yousee"
+}
+}
 }
 ]
 }
